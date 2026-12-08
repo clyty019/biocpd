@@ -111,6 +111,8 @@ Outputs: `BioCPD_results.json`, `BioCPD_peaks.csv`,
 | Analysis | Script |
 |---|---|
 | Alternative trajectory (Slingshot) — Figure S6, Table S5 | `scripts/robustness/run_slingshot.R`, `run_biocpd_slingshot.py` |
+| Sample composition along pseudotime — Figure S7 | `scripts/robustness/sample_composition.py` |
+| Leave-one-sample-out trajectory reconstruction — Figure S8 | `scripts/robustness/prep_sample_loo.py`, `sample_loo_monocle.R`, `sample_loo_peaks.py`, `combine_loo_panels.py` |
 | Sample-grouped AUROC — Table S6 | `scripts/robustness/grouped_auroc.py` |
 
 ### Benchmarking — Figures 2–3, Tables 3–4
@@ -204,13 +206,28 @@ python scripts/sensitivity/ledoit_wolf.py
 python scripts/sensitivity/pca_dimension.py
 python scripts/sensitivity/window_width.py
 
-# 6. spatial mapping (GC)
+# 6. robustness
+python scripts/robustness/grouped_auroc.py
+python scripts/robustness/sample_composition.py
+# leave-one-sample-out (Figure S8): prep -> per-subset Monocle2 -> peaks -> combined panel
+for ds in periodontitis dfu crc gc; do
+  python scripts/robustness/prep_sample_loo.py --dataset "$ds"
+done
+# re-infer Monocle2 for each subset; pass the dataset's full-data CellDataSet:
+#   Rscript scripts/robustness/sample_loo_monocle.R <subset_id> \
+#     "$BIOCPD_RESULTS/robustness/sample_loo/resample_sample/<ds>" <full_cds.RDS> RDS
+for ds in periodontitis dfu crc gc; do
+  python scripts/robustness/sample_loo_peaks.py --dataset "$ds"
+done
+python scripts/robustness/combine_loo_panels.py
+
+# 7. spatial mapping (GC)
 python scripts/spatial_mapping/extract_cliff_cells_pct.py
 Rscript scripts/spatial_mapping/rank1_rctd_analysis.R
 Rscript scripts/spatial_mapping/run_rctd_3pct.R
 Rscript scripts/spatial_mapping/run_rctd_5pct.R
 
-# 7. aging
+# 8. aging
 python scripts/aging/run_aging.py
 python scripts/aging/run_aging_pseudobulk.py
 python scripts/aging/run_aging_peakloc.py
@@ -232,14 +249,6 @@ Individual scripts document their own arguments in the module docstring.
 - `$RES/plot_data/<dataset>/{X_hvg.npy,pseudotime.npy,BioCPD_results.json}` is
   produced by `scripts/run_biocpd.py` and read by the sensitivity/permutation
   scripts.
-
-## Notes on scope
-
-- Spatial validation in the manuscript is **gastric cancer only** (Figure 5);
-  no CRC spatial analysis is included.
-- The sample-level leave-one-out and pseudotime-composition scripts
-  (Figures S7–S8) are not part of this code archive; the remainder of the
-  robustness analyses (Slingshot, sample-grouped AUROC) is included.
 
 ## Data availability
 

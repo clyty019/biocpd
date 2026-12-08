@@ -16,6 +16,8 @@ Place inputs under `$BIOCPD_ROOT` following the tree in `../SETUP.md`.
 | Sensitivity / permutation | the same `.h5ad` files + `$BIOCPD_RESULTS/plot_data/<dataset>/{X_hvg.npy,pseudotime.npy,BioCPD_results.json}` |
 | BioTIP / Ic benchmarks | `derived/{counts.csv.gz,samplesL.csv,meta_info.json}` and `derived/real/<dataset>/` |
 | GC spatial mapping | `gastric/{reference_scRNA.RData,visium_S1.RDS,visium_S3.RDS}` |
+| Sample composition (Figure S7) | the four `pseudotime.csv` files (with `orig.ident` and `Pseudotime`) |
+| Leave-one-sample-out (Figure S8) | the same `pseudotime.csv` files + each dataset's full-data Monocle2 CellDataSet (`.RDS`/`.RData`) for re-inference |
 | Aging | `aging/cohort.h5ad` |
 | Exploratory KEGG | full-count `.h5seurat` files (or the full-gene h5ad) + pseudotime |
 

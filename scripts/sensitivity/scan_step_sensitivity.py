@@ -145,7 +145,7 @@ for ds_name, loader_fn, loader_kwargs in DATASETS:
                     cp_details.append({
                         'rank': i + 1,
                         'pseudotime': cp_t,
-                        'confidence': float(row['Confidence']),
+                        'confidence': float(row['CPI']),
                         'auroc': auroc,
                     })
                     if auroc is not None:

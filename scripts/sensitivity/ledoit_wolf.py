@@ -99,7 +99,7 @@ for dname, loader in DATASETS.items():
         print(f'  -> no peaks', flush=True)
         continue
     t1 = float(peaks['t'].iloc[0])
-    conf = float(peaks['Confidence'].iloc[0])
+    conf = float(peaks['CPI'].iloc[0])
     aurocs = []
     for t in peaks['t'].values:
         a = compute_auroc(X.astype(np.float64), pt, float(t), delta, n_null=0, random_seed=42)

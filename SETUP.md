@@ -107,5 +107,3 @@ BiocManager::install("BioTIP")
   running.
 - The simulated matrix is ~200 MB and is not included; regenerate it with
   `simulate_single_transition.R`.
-- Spatial validation is **gastric cancer only**; no CRC spatial analysis is
-  included in the manuscript or this archive.
