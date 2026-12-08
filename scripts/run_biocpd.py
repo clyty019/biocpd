@@ -1,4 +1,15 @@
 #!/usr/bin/env python3
+# --- make repo root importable (biocpd package + config) ---
+import os as _os, sys as _sys
+_p = _os.path.dirname(_os.path.abspath(__file__))
+while not _os.path.exists(_os.path.join(_p, "config.py")):
+    _q = _os.path.dirname(_p)
+    if _q == _p:
+        break
+    _p = _q
+_sys.path.insert(0, _p)
+from config import BASE, RESULTS  # noqa: E402
+
 """Run the Bio-CPD pipeline on a single dataset.
 
 This is the generic entry point used for the four real datasets (periodontitis,

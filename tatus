@@ -1,0 +1,47 @@
+ README.md                                          | 352 [32m++++++++++[m[31m-----------[m
+ SETUP.md                                           |  75 [32m++[m[31m---[m
+ data/README.md                                     |  19 [32m+[m[31m-[m
+ .../run_crc_ablation.py}                           |   0
+ .../run_gc_ablation.py}                            |   0
+ .../biotip}/biotip_binsens_summary.py              |   0
+ .../biotip}/biotip_geometry.py                     |   2 [32m+[m[31m-[m
+ .../biotip}/figure_biotip_vs_biocpd.py             |   0
+ .../biotip}/prep_biotip_binsens.py                 |   0
+ .../biotip}/recompute_cpi_curves.py                |   0
+ .../biotip}/run_biotip_binsens.R                   |   0
+ .../benchmarks/{ => biotip}/run_biotip_generic.R   |   0
+ .../benchmarks/{ => biotip}/run_biotip_simulated.R |   0
+ .../benchmarks/{ => biotip}/run_ioc_cor_generic.R  |   0
+ .../benchmarks/{ => biotip}/run_ioc_simulated.R    |   0
+ .../exploratory_kegg/dfu_biocpd_only_de_kegg.py    | 188 [32m+++++++++++[m
+ .../exploratory_kegg/plot_combined_2x2_bubble.py   | 181 [32m+++++++++++[m
+ scripts/exploratory_kegg/rank1_de_kegg.py          | 202 [32m++++++++++++[m
+ scripts/robustness/grouped_auroc.py                | 102 [32m++++++[m
+ .../run_biocpd_slingshot.py                        |   0
+ scripts/{benchmarks => robustness}/run_slingshot.R |   0
+ scripts/run_biocpd.py                              |  11 [32m+[m
+ scripts/sensitivity/covariance_epsilon.py          | 109 [32m+++++++[m
+ scripts/sensitivity/delta_sensitivity.py           | 161 [32m++++++++++[m
+ scripts/sensitivity/ledoit_wolf.py                 | 117 [32m+++++++[m
+ scripts/sensitivity/pca_dimension.py               |  68 [32m++++[m
+ scripts/sensitivity/scan_step_sensitivity.py       | 210 [32m++++++++++++[m
+ .../window_width.py}                               |   0
+ ...p_simulation_biotip.py => prep_biotip_input.py} |   0
+ ...sition_arms.py => run_transition_comparison.py} |   0
+ scripts/simulations/scan_multiple_transitions.py   |  95 [32m++++++[m
+ .../simulations/simulate_multiple_transitions.R    |  67 [32m++++[m
+ ...imulate_data.R => simulate_single_transition.R} |   0
+ ...mooth_vs_abrupt.R => simulate_smooth_control.R} |   0
+ scripts/spatial_mapping/crc/plot_rctd_spatial.R    | 125 [31m--------[m
+ scripts/spatial_mapping/crc/rank1_rctd_analysis.R  | 221 [31m-------------[m
+ scripts/spatial_mapping/crc/rank2_rctd_analysis.R  | 159 [31m----------[m
+ .../spatial_mapping/crc/rank2_rctd_visualization.R |  93 [31m------[m
+ scripts/spatial_mapping/crc/run_biocpd_crc.py      | 281 [31m----------------[m
+ scripts/spatial_mapping/extract_cliff_cells_pct.py |  32 [32m++[m
+ .../spatial_mapping/gc/extract_cliff_cells_pct.py  | 101 [31m------[m
+ .../spatial_mapping/{gc => }/rank1_rctd_analysis.R |   0
+ scripts/spatial_mapping/{gc => }/replot_rctd.R     |   0
+ scripts/spatial_mapping/{gc => }/run_rctd_3pct.R   |   0
+ scripts/spatial_mapping/{gc => }/run_rctd_5pct.R   |   0
+ tatus                                              |  38 [32m+++[m
+ 46 files changed, 1795 insertions(+), 1214 deletions(-)

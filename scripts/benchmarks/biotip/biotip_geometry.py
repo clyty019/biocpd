@@ -35,7 +35,7 @@ from scipy.signal import find_peaks, peak_prominences
 BASE = f"{INPUT_ROOT}/derived"
 OUT = os.path.join(RESULTS, "rev2_resolution")
 PLOT = f"{RESULTS}/plot_data"
-SRC = os.path.join(INPUT_ROOT, "biocpd")
+SRC = os.path.join(_p, "biocpd")
 
 os.makedirs(os.path.join(OUT, "manifest"), exist_ok=True)
 os.makedirs(os.path.join(OUT, "geometry"), exist_ok=True)
