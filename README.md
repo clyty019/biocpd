@@ -26,7 +26,7 @@ Bio-CPD/
 │   ├── sensitivity/            # δ, scan step, ε, Ledoit–Wolf, PCA dimension, window
 │   ├── robustness/             # Slingshot, sample-grouped AUROC
 │   ├── benchmarks/             # CP methods, MVD, ED; biotip/ subfolder
-│   ├── permutation/            # permutation null + random-position baseline
+│   ├── permutation/            # permutation null + BH-FDR
 │   ├── spatial_mapping/        # GC RCTD spatial mapping (Figure 5)
 │   ├── aging/                  # cell-level + donor pseudobulk + peak-location
 │   └── exploratory_kegg/       # rank-1 DE + KEGG enrichment (Figure 4)
@@ -95,7 +95,9 @@ Outputs: `BioCPD_results.json`, `BioCPD_peaks.csv`,
 ### Ablation — Figure 1, Tables 1–2
 | Analysis | Script |
 |---|---|
-| Feature (raw HVG vs PCA-50) and metric (BD+WD entropy / equal / BD / WD) ablation | `scripts/ablation/run_crc_ablation.py`, `run_gc_ablation.py` |
+| Feature (raw HVG vs PCA-50) and metric (BD+WD entropy / equal / BD / WD) ablation, any dataset | `scripts/ablation/run_dataset_ablation.py` |
+| Dataset-specific runners (benchmark + ablation) for CRC / GC | `scripts/ablation/run_crc_ablation.py`, `run_gc_ablation.py` |
+| Figure 1 heatmaps | `scripts/ablation/plot_ablation_figure.py` (+ `scripts/ablation/ablation_values.csv`) |
 
 ### Parameter sensitivity — Figures S2–S5, Tables S2–S4
 | Analysis | Script |
@@ -105,7 +107,6 @@ Outputs: `BioCPD_results.json`, `BioCPD_peaks.csv`,
 | Covariance ridge ε (10⁻⁶–10⁻²) | `scripts/sensitivity/covariance_epsilon.py` |
 | Ledoit–Wolf covariance | `scripts/sensitivity/ledoit_wolf.py` |
 | PCA dimensionality (20–500) | `scripts/sensitivity/pca_dimension.py` |
-| Window width r_w | `scripts/sensitivity/window_width.py` |
 
 ### Robustness — Figures S6–S8, Tables S5–S6
 | Analysis | Script |
@@ -122,19 +123,15 @@ Outputs: `BioCPD_results.json`, `BioCPD_peaks.csv`,
 | Score CP outputs (AUROC JSON) | `scripts/benchmarks/assemble_cp_results.py` |
 | Mean-vector-distance baseline | `scripts/benchmarks/run_mvd_baseline.py` |
 | Energy-distance baseline | `scripts/benchmarks/run_energy_distance_baseline.py` |
-| Hotelling T² (additional baseline) | `scripts/benchmarks/run_hotelling_baseline.py` |
 | BioTIP / Ic on simulated data | `scripts/benchmarks/biotip/run_biotip_simulated.R`, `run_ioc_simulated.R` |
 | BioTIP / Ic on real datasets | `scripts/benchmarks/biotip/run_biotip_generic.R`, `run_ioc_cor_generic.R` |
-| BioTIP–Bio-CPD geometry / CPI verification | `scripts/benchmarks/biotip/biotip_geometry.py`, `recompute_cpi_curves.py` |
-| Bin-phase sensitivity of BioTIP | `scripts/benchmarks/biotip/prep_biotip_binsens.py`, `run_biotip_binsens.R`, `biotip_binsens_summary.py` |
+| BioTIP–Bio-CPD exact interval geometry | `scripts/benchmarks/biotip/biotip_geometry.py` |
 | BioTIP vs Bio-CPD figure | `scripts/benchmarks/biotip/figure_biotip_vs_biocpd.py` |
 
 ### Permutation — Table 5
 | Analysis | Script |
 |---|---|
 | Peak-level permutation null + BH-FDR | `scripts/permutation/permutation_null.py` (or `biocpd.permutation_peak_pvalues`) |
-| Random-position AUROC null | `scripts/permutation/random_position_baseline.py` |
-| Per-cliff-point empirical p | `scripts/permutation/per_cliff_empirical_p.py` |
 
 ### Spatial mapping — Figure 5 (GC only)
 RCTD deconvolution of the **gastric cancer** scRNA atlas (GSE167297) onto GC
@@ -154,7 +151,6 @@ Visium sections (GSE251950), using ±3%, ±4% and ±5% pseudotime neighbourhoods
 | Donor pseudobulk AUROC + bootstrap CI | `scripts/aging/run_aging_pseudobulk.py` |
 | Donor peak-location bootstrap | `scripts/aging/run_aging_peakloc.py` |
 | Cohort metadata / composition | `scripts/aging/run_aging_metadata.py` |
-| Summary tables | `scripts/aging/summarize_aging_tables.py` |
 
 ### Exploratory pathway characterization — Figure 4, Figure S9
 | Analysis | Script |
@@ -193,7 +189,14 @@ for ds in periodontitis dfu; do
   python scripts/run_biocpd.py --h5ad "$BIOCPD_ROOT/${ds}/expression.h5ad" \
       --time-col Pseudotime --out "$BIOCPD_RESULTS/$ds"
 done
-# CRC / GC: use scripts/ablation/run_crc_ablation.py / run_gc_ablation.py
+# feature/metric ablation (Tables 1-2)
+python scripts/ablation/run_dataset_ablation.py --dataset simulated \
+  --csv "$BIOCPD_ROOT/simulated/expression.csv" --meta "$BIOCPD_ROOT/simulated/metadata.csv" --time-col Step
+for ds in periodontitis dfu crc gastric; do
+  python scripts/ablation/run_dataset_ablation.py --dataset "$ds" \
+    --h5ad "$BIOCPD_ROOT/$ds/expression.h5ad" --time-col Pseudotime
+done
+python scripts/ablation/plot_ablation_figure.py --out "$BIOCPD_RESULTS/ablation/Figure1.pdf"
 
 # 4. permutation
 python scripts/permutation/permutation_null.py
@@ -204,7 +207,6 @@ python scripts/sensitivity/scan_step_sensitivity.py
 python scripts/sensitivity/covariance_epsilon.py
 python scripts/sensitivity/ledoit_wolf.py
 python scripts/sensitivity/pca_dimension.py
-python scripts/sensitivity/window_width.py
 
 # 6. robustness
 python scripts/robustness/grouped_auroc.py

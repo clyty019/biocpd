@@ -17,8 +17,8 @@ distributional difference (mean, variance, higher moments) without tuning
 parameters.
 
 For each sliding window: compute energy distance between pre- and post-window
-cells. Peak detection + AUROC evaluation follows the same pipeline as
-Hotelling_T2.
+cells. Peak detection + AUROC evaluation follows the same pipeline as the
+other distributional baselines.
 """
 import os, sys, json, warnings, time, numpy as np, pandas as pd
 from sklearn.decomposition import PCA
@@ -162,7 +162,7 @@ def sliding_energy_scan(X, pseudotime, delta, step_ratio=0.02, safe_margin_ratio
 
 
 # =============================================================================
-# AUROC computation (same as Hotelling baseline)
+# AUROC computation (same as the other baselines)
 # =============================================================================
 def compute_auroc(X, pseudotime, cliff_t, delta, n_null=50):
     t = np.asarray(pseudotime).flatten()
@@ -325,23 +325,15 @@ for ds_name, cfg in DATASETS.items():
 # Summary
 # =============================================================================
 print(f"\n{'='*70}")
-print("SUMMARY: Energy Distance vs Hotelling T² vs BioCPD v3")
+print("SUMMARY: Energy Distance vs BioCPD")
 print(f"{'='*70}")
 
 for row in all_rows:
     ds = row['dataset']
-    # Load T2
-    t2_path = f'{BASE_RESULTS}/{ds}/Hotelling_T2.json'
-    t2_info = {}
-    if os.path.exists(t2_path):
-        with open(t2_path) as f:
-            t2 = json.load(f)
-        t2_info['n'] = t2['n_cliff_points']
-        t2_info['auroc'] = t2['overall_auroc']
-        if t2['auroc_results']:
-            t2_info['r1'] = t2['auroc_results'][0]['auroc']
-    # Load BioCPD
+    # Load BioCPD (main result; accept either the ablation or the generic name)
     biocpd_path = f'{BASE_RESULTS}/{ds}/BioCPD_v3.json'
+    if not os.path.exists(biocpd_path):
+        biocpd_path = f'{BASE_RESULTS}/{ds}/BioCPD_results.json'
     biocpd_info = {}
     if os.path.exists(biocpd_path):
         with open(biocpd_path) as f:
@@ -353,7 +345,6 @@ for row in all_rows:
 
     print(f"\n{ds}:")
     print(f"  Energy_Dist:  CPs={row['n_cps']}, Overall={row['overall_auroc']:.4f}, Rank1={row['rank1_auroc']}")
-    print(f"  Hotelling_T2: CPs={t2_info.get('n','?')}, Overall={t2_info.get('auroc','?'):.4f}, Rank1={t2_info.get('r1','?')}")
     print(f"  BioCPD_v3:    CPs={biocpd_info.get('n','?')}, Overall={biocpd_info.get('auroc','?'):.4f}, Rank1={biocpd_info.get('r1','?')}")
 
 print("\nDone. Energy_Distance.json saved for each dataset.")

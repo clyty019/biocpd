@@ -356,31 +356,6 @@ for method in r_methods:
     print(f"    Overall AUROC: {r['overall_auroc']:.4f}")
     save_json(r, method)
 
-# --- Random Baseline ---
-print("\n  Computing Random Baseline...")
-random_path = f'{OUT_DIR}/Random_Baseline.json'
-if os.path.exists(random_path):
-    with open(random_path) as f:
-        r_random = json.load(f)
-    print(f"  Random Baseline: loaded existing (Overall AUROC={r_random['overall_auroc']:.4f})")
-else:
-    valid_min = pseudotime.min() + delta
-    valid_max = pseudotime.max() - delta
-    trials = []
-    for trial in range(10):
-        rand_t = np.random.uniform(valid_min, valid_max)
-        rr = compute_auroc(X_hvg, pseudotime, rand_t, delta, n_null=0)
-        if rr is not None:
-            trials.append(rr['auroc'])
-    r_random = {
-        'method_id': 'Random_Baseline', 'dataset': DATASET,
-        'overall_auroc': float(np.mean(trials)) if trials else 0.5,
-        'auroc_std': float(np.std(trials)) if trials else 0.0,
-        'trials': trials
-    }
-    save_json(r_random, 'Random_Baseline')
-    print(f"  Random Baseline: Overall AUROC={r_random['overall_auroc']:.4f} +/- {r_random['auroc_std']:.4f}")
-
 # =============================================================================
 # Part B: Ablation (AB-F1, AB-M1, AB-M2 — skip AB-F2 ResNet)
 # =============================================================================
@@ -471,7 +446,6 @@ part_a_methods = [
     ('WBS',             'WBS.json',             'change_point'),
     ('ECP',             'ECP.json',             'change_point'),
     ('Rbeast',          'Rbeast.json',          'change_point'),
-    ('Random_Baseline', 'Random_Baseline.json', 'random'),
 ]
 
 comp_rows = []
@@ -485,14 +459,7 @@ for name, fname, cat in part_a_methods:
     if r is None:
         print(f"  WARNING: {name} not found!")
         continue
-    if name == 'Random_Baseline':
-        row = {'method_id': name, 'dataset': DATASET, 'method_category': cat,
-               'n_cliff_points': 0, 'cp_t_min': None, 'cp_t_max': None,
-               'rank1_pseudotime': None, 'rank1_auroc': None,
-               'rank1_p': None, 'rank1_grade': 'N/A',
-               'overall_auroc': r.get('overall_auroc', 0.5)}
-    else:
-        row = extract_row(name, r, cat)
+    row = extract_row(name, r, cat)
     comp_rows.append(row)
 
     cp = int(row['n_cliff_points']) if row['n_cliff_points'] is not None else 'N/A'
