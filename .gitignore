@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+.ipynb_checkpoints/
+
+# Data and generated outputs (not tracked; see SETUP.md)
+workspace/
+results/*
+!results/README.md
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

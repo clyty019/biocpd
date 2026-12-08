@@ -44,7 +44,7 @@ Your data must consist of:
 2. **Pseudotime metadata**: a CSV file with cell IDs as the index and a `Pseudotime` column
 
 ```python
-adata = ad.read_h5ad("scRNAepith.h5ad")
+adata = ad.read_h5ad("expression.h5ad")
 pseudo_df = pd.read_csv("pseudotime_meta.csv", index_col=0)
 pseudotime = pseudo_df["Pseudotime"].values.astype(np.float64)
 

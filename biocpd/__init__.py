@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # coding: utf-8
 """
-Bio-CPD: Biological Cliff Point Detection in single-cell trajectories.
+Bio-CPD: Biological Cliff Point Detector - a distributional divergence-based framework for single-cell trajectory analysis.
 
 Exposed core function: ``bio_cpd_pipeline``
 """

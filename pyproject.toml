@@ -9,7 +9,7 @@ description = "Bio-CPD: A Distributional Divergence-based Framework for Single-c
 readme = "README.md"
 license = {text = "MIT"}
 authors = [
-    {name = "Xindi Wei"}
+    {name = "Bio-CPD Team"}
 ]
 keywords = [
     "single-cell",
@@ -42,10 +42,6 @@ dependencies = [
     "scipy>=1.10",
 ]
 
-[project.urls]
-Homepage = "https://github.com/clyty019/biocpd"
-Repository = "https://github.com/clyty019/biocpd"
-Documentation = "https://github.com/clyty019/biocpd#readme"
 
 [tool.setuptools.packages.find]
 where = ["."]

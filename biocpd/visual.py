@@ -11,7 +11,7 @@ def plot_cpi_curve(df_res, norm_scores, peak_report, metrics=None,
                    save_path=None, fmt=None):
     """
     Plot the Bio-CPD CPI (Cliff Point Index) curve with multiple peak annotations.
-
+    
     Parameters
     ----------
     df_res : pd.DataFrame

@@ -10,7 +10,7 @@ def extract_cliff_cells(adata, peak_report, time_col='Pseudotime', total_span=No
                         extract_ratio=0.04, save_dir='./'):
     """
     Extract cells around detected peaks and save as CSV files.
-
+    
     Parameters
     ----------
     adata : AnnData
