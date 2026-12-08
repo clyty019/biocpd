@@ -116,7 +116,7 @@ def main():
     adata = load_data(args)
 
     # Save the exact feature matrix and pseudotime used (needed by the
-    # permutation and revision scripts, which expect plot_data/<ds>/<name>.npy).
+    # permutation and downstream scripts, which expect plot_data/<ds>/<name>.npy).
     X_used = adata.X.toarray() if hasattr(adata.X, "toarray") else np.asarray(adata.X)
     np.save(os.path.join(args.out, "X_hvg.npy"), np.asarray(X_used, dtype=np.float32))
     np.save(os.path.join(args.out, "pseudotime.npy"),

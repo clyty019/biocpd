@@ -60,7 +60,7 @@ $BIOCPD_RESULTS/
 ├── plot_data/<dataset>/{X_hvg.npy, pseudotime.npy, BioCPD_results.json}
 ├── sensitivity/
 ├── robustness/
-├── rev2_resolution/
+├── biotip/
 └── aging_pseudobulk/
 ```
 

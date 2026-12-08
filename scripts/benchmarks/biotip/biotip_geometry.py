@@ -10,15 +10,15 @@ while not _os.path.exists(_os.path.join(_p, "config.py")):
 _sys.path.insert(0, _p)
 from config import BASE as INPUT_ROOT, RESULTS  # noqa: E402
 
-"""Freeze inputs and compute exact BioTIP/Bio-CPD geometry for Rev2.
+"""Freeze inputs and compute exact BioTIP/Bio-CPD geometry for the BioTIP comparison.
 
 Read-only with respect to all existing results. Writes everything under
-derived/rev2_resolution/.
+$BIOCPD_RESULTS/biotip/.
 
 Outputs
 -------
 manifest/input_hashes.csv
-MANIFEST_R2.md
+biotip_input_manifest.md
 geometry/biotip_biocpd_geometry.csv
 geometry/cpi_local_maxima.csv
 geometry/cpi_window_composition.csv
@@ -33,7 +33,7 @@ import pandas as pd
 from scipy.signal import find_peaks, peak_prominences
 
 BASE = f"{INPUT_ROOT}/derived"
-OUT = os.path.join(RESULTS, "rev2_resolution")
+OUT = os.path.join(RESULTS, "biotip")
 PLOT = f"{RESULTS}/plot_data"
 SRC = os.path.join(_p, "biocpd")
 
@@ -102,8 +102,8 @@ def build_manifest():
                      "sha256": sha256_file(path), "status": "ok"})
     df = pd.DataFrame(rows)
     df.to_csv(os.path.join(OUT, "manifest", "input_hashes.csv"), index=False)
-    with open(os.path.join(BASE, "MANIFEST_R2.md"), "w") as f:
-        f.write("# Rev2 input manifest\n\n")
+    with open(os.path.join(OUT, "biotip_input_manifest.md"), "w") as f:
+        f.write("# BioTIP input manifest\n\n")
         f.write("All files below are frozen inputs; no original result was modified.\n\n")
         f.write("| path | role | size (bytes) | sha256 | status |\n")
         f.write("|---|---|---:|---|---|\n")
@@ -431,7 +431,7 @@ def main():
         json.dump(summary, f, indent=2)
 
     print("wrote:")
-    for p in ["manifest/input_hashes.csv", "MANIFEST_R2.md",
+    for p in ["manifest/input_hashes.csv", "biotip_input_manifest.md",
               "geometry/biotip_biocpd_geometry.csv",
               "geometry/cpi_local_maxima.csv",
               "geometry/cpi_window_composition.csv",

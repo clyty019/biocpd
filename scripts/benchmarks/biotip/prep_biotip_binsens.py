@@ -25,7 +25,7 @@ BASE = f"{INPUT_ROOT}/derived"
 EXPR = f"{BASE}/simulated/expression.csv"
 META = f"{BASE}/simulated/metadata.csv"
 COUNTS = os.path.join(BASE, "counts.csv.gz")
-OUT_ROOT = os.path.join(RESULTS, "rev2_resolution", "biotip_binsens")
+OUT_ROOT = os.path.join(RESULTS, "biotip", "bin_phase")
 
 
 def build_scheme(step, edges, state_names, offset_frac, out_dir, n_bins):

@@ -25,7 +25,7 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 
 BASE = f"{INPUT_ROOT}/derived"
-OUT = os.path.join(RESULTS, "rev2_resolution")
+OUT = os.path.join(RESULTS, "biotip")
 FIG = os.path.join(OUT, "figures")
 os.makedirs(FIG, exist_ok=True)
 

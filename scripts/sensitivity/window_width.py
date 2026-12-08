@@ -34,7 +34,7 @@ from biocpd.analysis import (  # noqa: E402
 from biocpd.auroc import compute_auroc  # noqa: E402
 
 BASE = f"{INPUT_ROOT}/derived"
-OUT = os.path.join(RESULTS, "rev2_resolution", "biocpd_window")
+OUT = os.path.join(RESULTS, "sensitivity", "window_width")
 PLOT = f"{RESULTS}/plot_data/simulated"
 K_VALUES = [0.010, 0.015, 0.020, 0.025, 0.035, 0.050]
 STEP_RATIO = 0.02

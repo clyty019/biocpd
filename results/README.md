@@ -12,11 +12,11 @@ Typical products per run:
   scripts.
 - `cpi_curve.pdf` — CPI curve with detected peaks annotated.
 
-Permutation and revision analyses additionally write:
+Permutation and downstream analyses additionally write:
 
 - `plot_data/<dataset>/{X_hvg.npy,pseudotime.npy,BioCPD_results.json}` — frozen
-  inputs used by the permutation/revision scripts.
-- `rev2_resolution/` — BioTIP–Bio-CPD geometry, CPI curves, sensitivity tables
+  inputs used by the permutation/downstream scripts.
+- `biotip/` — BioTIP–Bio-CPD geometry, CPI curves, sensitivity tables
   and figures.
 - `aging_pseudobulk/` — donor-level pseudobulk profiles, AUROC/bootstrap results
   and figures.

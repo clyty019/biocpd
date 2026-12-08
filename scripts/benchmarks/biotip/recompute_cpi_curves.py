@@ -34,7 +34,7 @@ from biocpd.analysis import (  # noqa: E402
 )
 
 BASE = f"{INPUT_ROOT}/derived"
-OUT = os.path.join(RESULTS, "rev2_resolution")
+OUT = os.path.join(RESULTS, "biotip")
 PLOT = f"{RESULTS}/plot_data"
 
 DATASETS = ["simulated", "periodontitis", "dfu", "crc", "gc"]

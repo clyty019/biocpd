@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 BASE = f"{INPUT_ROOT}/derived"
-ROOT = os.path.join(RESULTS, "rev2_resolution", "biotip_binsens")
+ROOT = os.path.join(RESULTS, "biotip", "bin_phase")
 GT_LO, GT_HI = 40.0, 45.0
 CPI_T = 44.56
 
